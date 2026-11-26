@@ -1,0 +1,43 @@
+using CommerceAPI.Api.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace CommerceAPI.Api.Controllers;
+
+[ApiController]
+[Route("api/products")]
+public class ProductsController : ControllerBase
+{
+    private readonly IProductService _productService;
+
+    public ProductsController(IProductService productService)
+    {
+        _productService = productService;
+    }
+
+
+    [HttpGet]
+    public IActionResult GetProducts()
+    {
+        return Ok(_productService.GetProducts());
+    }
+
+    [HttpGet("{id}")]
+    public IActionResult GetProductById(int id)
+    {
+        var product = _productService.GetProductById(id);
+
+        if (product == null)
+
+        {
+            return NotFound("Ürün bulunamadı.");
+        }
+
+        return Ok(product);
+    }
+
+    [HttpGet("message")]
+    public IActionResult GetMessage()
+    {
+        return Ok(_productService.GetMessage());
+    }
+}
