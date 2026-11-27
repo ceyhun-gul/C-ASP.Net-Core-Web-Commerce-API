@@ -1,4 +1,5 @@
 using CommerceAPI.Api.Interfaces;
+using CommerceAPI.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CommerceAPI.Api.Controllers;
@@ -21,6 +22,18 @@ public class ProductsController : ControllerBase
         return Ok(_productService.GetProducts());
     }
 
+    [HttpPost]
+    public IActionResult CreateProduct([FromBody] Product product)
+    {
+        var createdProduct = _productService.CreateProduct(product);
+
+        return CreatedAtAction(
+            nameof(GetProductById),
+            new { id = createdProduct.Id },
+            createdProduct
+        );
+    }
+
     [HttpGet("{id}")]
     public IActionResult GetProductById(int id)
     {
@@ -39,5 +52,12 @@ public class ProductsController : ControllerBase
     public IActionResult GetMessage()
     {
         return Ok(_productService.GetMessage());
+    }
+
+    [HttpGet("instance")]
+    public IActionResult GetInstance()
+
+    {
+        return Ok(_productService.InstanceId);
     }
 }
