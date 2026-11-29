@@ -47,17 +47,4 @@ public class ProductsController : ControllerBase
 
         return Ok(product);
     }
-
-    [HttpGet("message")]
-    public IActionResult GetMessage()
-    {
-        return Ok(_productService.GetMessage());
-    }
-
-    [HttpGet("instance")]
-    public IActionResult GetInstance()
-
-    {
-        return Ok(_productService.InstanceId);
-    }
 }

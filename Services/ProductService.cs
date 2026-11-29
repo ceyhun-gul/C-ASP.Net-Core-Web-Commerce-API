@@ -66,6 +66,7 @@ public class ProductService : IProductService
     {
         if (_products!.Any(x => x.Id == product.Id))
         {
+            Console.WriteLine(1);
             return _products!.First(x => x.Id == product.Id);
         }
 
