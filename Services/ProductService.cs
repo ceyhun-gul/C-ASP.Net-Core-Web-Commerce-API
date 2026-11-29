@@ -1,3 +1,4 @@
+using CommerceAPI.Api.DTOs;
 using CommerceAPI.Api.Interfaces;
 using CommerceAPI.Api.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -64,13 +65,21 @@ public class ProductService : IProductService
 
     public Product CreateProduct(Product product)
     {
-        if (_products!.Any(x => x.Id == product.Id))
+        var newProduct = new Product
         {
-            Console.WriteLine(1);
-            return _products!.First(x => x.Id == product.Id);
-        }
+            Id = _products.Any() ? _products.Max(x => x.Id) + 1 : 1,
 
-        _products!.Add(product);
-        return product;
+            Name = product.Name,
+
+            Description = product.Description,
+
+            Price = product.Price,
+
+            Stock = product.Stock,
+
+            CategoryId = product.CategoryId
+        };
+        _products!.Add(newProduct);
+        return newProduct;
     }
 }

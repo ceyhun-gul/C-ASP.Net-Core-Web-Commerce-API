@@ -1,5 +1,8 @@
 using CommerceAPI.Api.Interfaces;
 using CommerceAPI.Api.Services;
+using CommerceAPI.Api.Validators;
+using FluentValidation;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,8 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddScoped<IProductService, ProductService>();
-
+builder.Services.AddSingleton<IProductService, ProductService>();
+builder.Services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
