@@ -23,6 +23,7 @@ public class ProductsController : ControllerBase
     [HttpGet]
     public IActionResult GetProducts()
     {
+        // throw new Exception("test");
         var products = _productService.GetProducts()
             .Select(product => new ProductResponseDto
 
