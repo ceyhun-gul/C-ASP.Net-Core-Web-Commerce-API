@@ -7,6 +7,13 @@ namespace CommerceAPI.Api.Services;
 
 public class ProductService : IProductService
 {
+    private readonly ILogger<ProductService> _logger;
+
+    public ProductService(ILogger<ProductService> logger)
+    {
+        _logger = logger;
+    }
+
     private readonly List<Product?>? _products = new()
     {
         new Product
@@ -80,6 +87,10 @@ public class ProductService : IProductService
             CategoryId = product.CategoryId
         };
         _products!.Add(newProduct);
+        _logger.LogInformation(
+            "Product created successfully. ProductId: {ProductId}",
+            newProduct.Id
+        );
         return newProduct;
     }
 }

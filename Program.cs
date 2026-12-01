@@ -1,3 +1,4 @@
+using Serilog;
 using CommerceAPI.Api.Interfaces;
 using CommerceAPI.Api.Middlewares;
 using CommerceAPI.Api.Services;
@@ -6,8 +7,15 @@ using FluentValidation;
 
 
 var builder = WebApplication.CreateBuilder(args);
-
-
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .WriteTo.Console()
+    .WriteTo.File(
+        "Logs/log-.txt",
+        rollingInterval: RollingInterval.Day
+    )
+    .CreateLogger();
+builder.Host.UseSerilog();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IProductService, ProductService>();
