@@ -1,8 +1,10 @@
 using Serilog;
+using Elastic.Serilog.Sinks;
 using CommerceAPI.Api.Interfaces;
 using CommerceAPI.Api.Middlewares;
 using CommerceAPI.Api.Services;
 using CommerceAPI.Api.Validators;
+using Elastic.Ingest.Elasticsearch;
 using FluentValidation;
 
 
@@ -13,6 +15,9 @@ Log.Logger = new LoggerConfiguration()
     .WriteTo.File(
         "Logs/log-.txt",
         rollingInterval: RollingInterval.Day
+    ).WriteTo.Elasticsearch(
+        new[] { new Uri("http://localhost:9200") },
+        options => { options.BootstrapMethod = BootstrapMethod.Failure; }
     )
     .CreateLogger();
 builder.Host.UseSerilog();
