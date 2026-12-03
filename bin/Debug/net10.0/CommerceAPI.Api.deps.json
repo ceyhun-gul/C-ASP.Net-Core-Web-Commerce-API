@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v10.0": {
       "CommerceAPI.Api/1.0.0": {
         "dependencies": {
+          "Elastic.Serilog.Sinks": "9.0.0",
           "FluentValidation.DependencyInjectionExtensions": "12.2.0",
           "Microsoft.AspNetCore.OpenApi": "10.0.12",
           "Serilog.AspNetCore": "11.0.0",
@@ -15,6 +16,89 @@
         },
         "runtime": {
           "CommerceAPI.Api.dll": {}
+        }
+      },
+      "Elastic.Channels/0.14.0": {
+        "runtime": {
+          "lib/netstandard2.1/Elastic.Channels.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.14.0.0"
+          }
+        }
+      },
+      "Elastic.CommonSchema/9.0.0": {
+        "runtime": {
+          "lib/net9.0/Elastic.CommonSchema.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.0.0"
+          }
+        }
+      },
+      "Elastic.CommonSchema.Serilog/9.0.0": {
+        "dependencies": {
+          "Elastic.CommonSchema": "9.0.0",
+          "Serilog": "4.4.0"
+        },
+        "runtime": {
+          "lib/net8.0/Elastic.CommonSchema.Serilog.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.0.0"
+          }
+        }
+      },
+      "Elastic.Ingest.Elasticsearch/0.14.0": {
+        "dependencies": {
+          "Elastic.Ingest.Transport": "0.14.0"
+        },
+        "runtime": {
+          "lib/net8.0/Elastic.Ingest.Elasticsearch.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.14.0.0"
+          }
+        }
+      },
+      "Elastic.Ingest.Elasticsearch.CommonSchema/9.0.0": {
+        "dependencies": {
+          "Elastic.CommonSchema": "9.0.0",
+          "Elastic.Ingest.Elasticsearch": "0.14.0"
+        },
+        "runtime": {
+          "lib/net8.0/Elastic.Ingest.Elasticsearch.CommonSchema.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.0.0"
+          }
+        }
+      },
+      "Elastic.Ingest.Transport/0.14.0": {
+        "dependencies": {
+          "Elastic.Channels": "0.14.0",
+          "Elastic.Transport": "0.10.0"
+        },
+        "runtime": {
+          "lib/net8.0/Elastic.Ingest.Transport.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.14.0.0"
+          }
+        }
+      },
+      "Elastic.Serilog.Sinks/9.0.0": {
+        "dependencies": {
+          "Elastic.CommonSchema.Serilog": "9.0.0",
+          "Elastic.Ingest.Elasticsearch.CommonSchema": "9.0.0"
+        },
+        "runtime": {
+          "lib/net8.0/Elastic.Serilog.Sinks.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.0.0"
+          }
+        }
+      },
+      "Elastic.Transport/0.10.0": {
+        "runtime": {
+          "lib/net8.0/Elastic.Transport.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.10.0.0"
+          }
         }
       },
       "FluentValidation/12.2.0": {
@@ -365,6 +449,62 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "Elastic.Channels/0.14.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8vRZXKUntTgsN6TbbOVnKkFbq7hy4vwEPm2GYqM1oXGpOprTOdIp/l0ie6LAb8hm+is9CPIywqNZdfOp7KU+YQ==",
+      "path": "elastic.channels/0.14.0",
+      "hashPath": "elastic.channels.0.14.0.nupkg.sha512"
+    },
+    "Elastic.CommonSchema/9.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5I7rbqLobJZY2cf9EratD2peUva31eyfSwuf8Qm8gM5ButP5F/NNzcUuvsuAleBQXmAJb55CLnMxA9oMGYHdsg==",
+      "path": "elastic.commonschema/9.0.0",
+      "hashPath": "elastic.commonschema.9.0.0.nupkg.sha512"
+    },
+    "Elastic.CommonSchema.Serilog/9.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5MF4qqoXRddo8YBzV+EbhSBqo6F8UIAbj28GVEyiobRt/MZRzE3ddYd6k51yYJ4ZJ4WMtdZk5Wv8o8YpqW51KA==",
+      "path": "elastic.commonschema.serilog/9.0.0",
+      "hashPath": "elastic.commonschema.serilog.9.0.0.nupkg.sha512"
+    },
+    "Elastic.Ingest.Elasticsearch/0.14.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-+a1wTp7Z9ACzBlh1pt4r59HK3tpqimJGcbi5w4a/dMZ5/QlXJ6xj/yaSIQ6NgecQIUQVsibH0eFWGuwt2/rlTA==",
+      "path": "elastic.ingest.elasticsearch/0.14.0",
+      "hashPath": "elastic.ingest.elasticsearch.0.14.0.nupkg.sha512"
+    },
+    "Elastic.Ingest.Elasticsearch.CommonSchema/9.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-TCmz6N/Vpspt9NxiFy2oWYqu4wc5UOAEqR7TZ3NNu/mLRfKx/0TUV3SXW+jIsacIsh/i5nb8JXRERwd/LbGpHg==",
+      "path": "elastic.ingest.elasticsearch.commonschema/9.0.0",
+      "hashPath": "elastic.ingest.elasticsearch.commonschema.9.0.0.nupkg.sha512"
+    },
+    "Elastic.Ingest.Transport/0.14.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-XoBT9ub4imzF+KN14MWEVyS3O40teXQ4uPLkTL6XV6vZMbSjRvohg1/4B4YK0EBkDUu71xHLd6rupdwJXwYl8Q==",
+      "path": "elastic.ingest.transport/0.14.0",
+      "hashPath": "elastic.ingest.transport.0.14.0.nupkg.sha512"
+    },
+    "Elastic.Serilog.Sinks/9.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-cxQIl06rGe+LeqUkJtGOpLzqn0XfUES3kCgeNhyVEvzCuvNCMXpyDTum+/q2r4fnvyx/0u+ynW59rW6lGtp79A==",
+      "path": "elastic.serilog.sinks/9.0.0",
+      "hashPath": "elastic.serilog.sinks.9.0.0.nupkg.sha512"
+    },
+    "Elastic.Transport/0.10.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-xtEahhp8ZWj5T/uWbiHcodQrz3P/n1il/CFLzbpfk6ygKQTHn6RxDF16G4LiDqr3GrAleU6urOIdbWJ6+YDjpA==",
+      "path": "elastic.transport/0.10.0",
+      "hashPath": "elastic.transport.0.10.0.nupkg.sha512"
     },
     "FluentValidation/12.2.0": {
       "type": "package",
