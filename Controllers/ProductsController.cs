@@ -12,37 +12,22 @@ public class ProductsController : ControllerBase
 {
     private readonly IProductService _productService;
     private readonly IValidator<CreateProductDto> _validator;
+    private readonly IValidator<UpdateProductDto> _updateValidator;
 
-    public ProductsController(IProductService productService, IValidator<CreateProductDto> validator)
+    public ProductsController(IProductService productService, IValidator<CreateProductDto> validator,
+        IValidator<UpdateProductDto> updateValidator)
     {
         _productService = productService;
         _validator = validator;
+        _updateValidator = updateValidator;
     }
 
 
     [HttpGet]
-    public IActionResult GetProducts()
+    public async Task<IActionResult> GetProducts()
     {
-        // throw new Exception("test");
-        var products = _productService.GetProducts()
-            .Select(product => new ProductResponseDto
-
-            {
-                Id = product.Id,
-
-                Name = product.Name,
-
-                Description = product.Description,
-
-                Price = product.Price,
-
-                Stock = product.Stock,
-
-                CategoryId = product.CategoryId
-            })
-            .ToList();
-        var response = new ApiResponse<List<ProductResponseDto>>
-
+        var products = await _productService.GetAllProductsAsync();
+        var response = new ApiResponse<List<Product>>
         {
             Success = true,
 
@@ -89,7 +74,7 @@ public class ProductsController : ControllerBase
             CategoryId = product.CategoryId
         };
 
-        var createdProduct = _productService.CreateProduct(createdProductFromApi);
+        var createdProduct = await _productService.CreateProductAsync(createdProductFromApi);
 
         if (createdProduct == null)
         {
@@ -138,9 +123,9 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public IActionResult GetProductById(int id)
+    public async Task<IActionResult> GetProductById(int id)
     {
-        var product = _productService.GetProductById(id);
+        var product = await _productService.GetProductByIdAsync(id);
 
         if (product == null)
 
@@ -162,7 +147,7 @@ public class ProductsController : ControllerBase
             Description = product.Description,
             Price = product.Price,
             Stock = product.Stock,
-            CategoryId = product.CategoryId,
+            CategoryId = product.CategoryId
         };
 
         var response = new ApiResponse<ProductResponseDto>
@@ -173,5 +158,92 @@ public class ProductsController : ControllerBase
             Message = "Ürün başarıyla getirildi."
         };
         return Ok(response);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateProductAsync(int id, [FromBody] UpdateProductDto product)
+    {
+        var validationResult = await _updateValidator.ValidateAsync(product);
+        if (!validationResult.IsValid)
+
+        {
+            var errorMessages = validationResult.Errors
+                .Select(x => x.ErrorMessage)
+                .ToList();
+            var responseWithErrors = new ApiResponse<List<UpdateProductDto>>
+            {
+                Success = false,
+                Data = null,
+                Errors = errorMessages,
+                Message = validationResult.Errors.FirstOrDefault().ErrorMessage
+            };
+            return BadRequest(responseWithErrors);
+        }
+
+        var updatedProduct = await _productService.UpdateProductAsync(id, product);
+        if (updatedProduct == null)
+
+        {
+            return NotFound(new ApiResponse<ProductResponseDto>
+
+            {
+                Success = false,
+
+                Message = "Ürün bulunamadı."
+            });
+        }
+
+        var response = new ApiResponse<ProductResponseDto>
+        {
+            Success = true,
+
+            Message = "Ürünler başarıyla güncellendi.",
+
+            Data = new ProductResponseDto
+
+            {
+                Id = updatedProduct.Id,
+
+                Name = updatedProduct.Name,
+
+                Description = updatedProduct.Description,
+
+                Price = updatedProduct.Price,
+
+                Stock = updatedProduct.Stock,
+
+                CategoryId = updatedProduct.CategoryId
+            },
+
+            Errors = null
+        };
+        return Ok(response);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteProductAsync(int id)
+    {
+        var response = await _productService.DeleteProductAsync(id);
+        if (response)
+        {
+            var apiResponse = new ApiResponse<bool>
+            {
+                Success = true,
+                Message = "Veri başarıyla silindi!",
+                Data = true,
+                Errors = null
+            };
+            return Ok(apiResponse);
+        }
+
+        return NotFound(new ApiResponse<bool>
+
+        {
+            Success = false,
+
+            Message = "Ürün bulunamadı.",
+
+            Data = false
+        });
     }
 }

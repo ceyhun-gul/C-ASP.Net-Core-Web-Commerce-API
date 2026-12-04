@@ -1,96 +1,83 @@
+using CommerceAPI.Api.Data;
 using CommerceAPI.Api.DTOs;
 using CommerceAPI.Api.Interfaces;
 using CommerceAPI.Api.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
 
 namespace CommerceAPI.Api.Services;
 
 public class ProductService : IProductService
 {
     private readonly ILogger<ProductService> _logger;
+    private readonly AppDbContext _context;
 
-    public ProductService(ILogger<ProductService> logger)
+    public ProductService(ILogger<ProductService> logger
+        , AppDbContext context)
     {
         _logger = logger;
+        _context = context;
     }
 
-    private readonly List<Product?>? _products = new()
+
+    public async Task<Product>? CreateProductAsync(Product product)
     {
-        new Product
-        {
-            Id = 1,
-
-            Name = "MacBook",
-
-            Price = 45000m,
-
-            Stock = 5,
-
-            CategoryId = 1
-        },
-        new Product
-        {
-            Id = 2,
-            Name = "Test",
-
-            Price = 15000m,
-
-            Stock = 45,
-
-            CategoryId = 2
-        },
-        new Product
-        {
-            Id = 3,
-            Name = "Car",
-            Price = 15000m,
-            Stock = 5,
-            CategoryId = 3
-        }
-    };
-
-    public Guid InstanceId { get; } = Guid.NewGuid();
-
-
-    public List<Product> GetProducts()
-    {
-        return _products!;
-    }
-
-    public Product? GetProductById(int id)
-    {
-        var product = _products!.FirstOrDefault(x => x.Id == id);
+        _context.Products.Add(product);
+        await _context.SaveChangesAsync();
+        _logger.LogInformation(
+            "Product created successfully. ProductId: {ProductId}",
+            product.Id
+        );
         return product;
     }
 
-
-    public string GetMessage()
+    public Task<List<Product>> GetAllProductsAsync()
     {
-        return "ProductService başarıyla çalışıyor!!!";
+        return _context.Products.ToListAsync();
     }
 
-
-    public Product CreateProduct(Product product)
+    public Task<Product?> GetProductByIdAsync(int id)
     {
-        var newProduct = new Product
+        return _context.Products.FirstOrDefaultAsync(x => x.Id == id);
+    }
+
+    public async Task<Product?> UpdateProductAsync(int id, UpdateProductDto productFromPayload)
+    {
+        var product = await _context.Products
+            .FirstOrDefaultAsync(x => x.Id == id);
+        if (product == null)
         {
-            Id = _products.Any() ? _products.Max(x => x.Id) + 1 : 1,
+            return null;
+        }
 
-            Name = product.Name,
-
-            Description = product.Description,
-
-            Price = product.Price,
-
-            Stock = product.Stock,
-
-            CategoryId = product.CategoryId
-        };
-        _products!.Add(newProduct);
+        product.Name = productFromPayload.Name;
+        product.Description = productFromPayload.Description;
+        product.Price = productFromPayload.Price;
+        product.Stock = productFromPayload.Stock;
+        product.CategoryId = productFromPayload.CategoryId;
+        await _context.SaveChangesAsync();
         _logger.LogInformation(
-            "Product created successfully. ProductId: {ProductId}",
-            newProduct.Id
+            "Product updated successfully. ProductId: {ProductId}",
+            product.Id
         );
-        return newProduct;
+        return product;
+    }
+
+    public async Task<bool> DeleteProductAsync(int id)
+    {
+        var foundProduct = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
+        if (foundProduct == null)
+        {
+            return false;
+        }
+
+        _context.Products.Remove(foundProduct);
+
+        await _context.SaveChangesAsync();
+        _logger.LogInformation(
+            "Product deleted successfully. ProductId: {ProductId}",
+            foundProduct.Id
+        );
+        return true;
     }
 }

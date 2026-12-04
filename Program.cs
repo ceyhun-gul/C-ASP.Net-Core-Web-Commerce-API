@@ -1,3 +1,4 @@
+using CommerceAPI.Api.Data;
 using Serilog;
 using Elastic.Serilog.Sinks;
 using CommerceAPI.Api.Interfaces;
@@ -6,6 +7,7 @@ using CommerceAPI.Api.Services;
 using CommerceAPI.Api.Validators;
 using Elastic.Ingest.Elasticsearch;
 using FluentValidation;
+using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,8 +25,13 @@ Log.Logger = new LoggerConfiguration()
 builder.Host.UseSerilog();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddSingleton<IProductService, ProductService>();
+builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    )
+);
 var app = builder.Build();
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();

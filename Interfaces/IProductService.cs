@@ -5,10 +5,13 @@ namespace CommerceAPI.Api.Interfaces;
 
 public interface IProductService
 {
-    List<Product> GetProducts();
+    Task<Product?> CreateProductAsync(Product product);
 
-    Product? GetProductById(int id);
+    Task<List<Product>> GetAllProductsAsync();
 
+    Task<Product?> GetProductByIdAsync(int id);
 
-    Product CreateProduct(Product product);
+    Task<Product?> UpdateProductAsync(int id, UpdateProductDto product);
+
+    Task<bool> DeleteProductAsync(int id);
 }
