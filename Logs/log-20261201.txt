@@ -1,0 +1,159 @@
+2026-12-01 22:05:05.283 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-01 22:05:05.306 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-01 22:05:05.306 +03:00 [INF] Hosting environment: Development
+2026-12-01 22:05:05.306 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-01 22:05:23.041 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products/ - null null
+2026-12-01 22:05:23.060 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-12-01 22:05:23.062 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-01 22:05:23.076 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetProducts() on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-01 22:05:23.089 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-01 22:05:23.116 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 38.1062ms
+2026-12-01 22:05:23.116 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-01 22:05:23.120 +03:00 [INF] TraceId: 0HNQFRO6GQEIM:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":[{"id":1,"name":"MacBook","description":"","price":45000,"stock":5,"categoryId":1},{"id":2,"name":"Test","description":"","price":15000,"stock":45,"categoryId":2},{"id":3,"name":"Car","description":"","price":15000,"stock":5,"categoryId":3}],"errors":null,"traceId":null}
+2026-12-01 22:05:23.120 +03:00 [INF] TraceId: 0HNQFRO6GQEIM:00000001 | HTTP GET /api/products/ responded 200 in 62 ms | RequestBody: 
+2026-12-01 22:05:23.122 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products/ - 200 null application/json; charset=utf-8 81.8646ms
+2026-12-01 22:11:23.167 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5282/api/products - application/json 115
+2026-12-01 22:11:23.171 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-01 22:11:23.179 +03:00 [INF] Route matched with {action = "CreateProduct", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateProduct(CommerceAPI.Api.DTOs.CreateProductDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-01 22:11:23.224 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api) in 45.4748ms
+2026-12-01 22:11:23.225 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-01 22:11:23.225 +03:00 [INF] TraceId: 0HNQFRO6GQEIO:00000001 | HTTP POST /api/products responded 200 in 56 ms | RequestBody: {
+  "name": "Samsung3351",
+  "description": "Samsung telefon331",
+  "price": 31,
+  "stock": 2,
+  "categoryId": 11
+}
+2026-12-01 22:11:23.384 +03:00 [ERR] Beklenmeyen bir hata oluştu.
+System.ArgumentNullException: Value cannot be null. (Parameter 'logger')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at Microsoft.Extensions.Logging.LoggerExtensions.Log(ILogger logger, LogLevel logLevel, EventId eventId, Exception exception, String message, Object[] args)
+   at Microsoft.Extensions.Logging.LoggerExtensions.Log(ILogger logger, LogLevel logLevel, String message, Object[] args)
+   at Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(ILogger logger, String message, Object[] args)
+   at CommerceAPI.Api.Services.ProductService.CreateProduct(Product product)
+   at CommerceAPI.Api.Controllers.ProductsController.CreateProduct(CreateProductDto product)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at CommerceAPI.Api.Middlewares.RequestLoggingMiddleware.InvokeAsync(HttpContext context)
+   at CommerceAPI.Api.Middlewares.ExceptionMiddleware.InvokeAsync(HttpContext context)
+2026-12-01 22:11:23.394 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5282/api/products - 500 null application/json; charset=utf-8 227.9172ms
+2026-12-01 22:12:42.709 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5282/api/products - application/json 115
+2026-12-01 22:12:42.711 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-01 22:12:42.722 +03:00 [INF] Route matched with {action = "CreateProduct", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateProduct(CommerceAPI.Api.DTOs.CreateProductDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-01 22:12:42.725 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api) in 3.1621ms
+2026-12-01 22:12:42.725 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-01 22:12:42.726 +03:00 [INF] TraceId: 0HNQFRO6GQEIQ:00000001 | HTTP POST /api/products responded 200 in 14 ms | RequestBody: {
+  "name": "Samsung3351",
+  "description": "Samsung telefon331",
+  "price": 31,
+  "stock": 2,
+  "categoryId": 11
+}
+2026-12-01 22:12:42.726 +03:00 [ERR] Beklenmeyen bir hata oluştu.
+System.ArgumentNullException: Value cannot be null. (Parameter 'logger')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at Microsoft.Extensions.Logging.LoggerExtensions.Log(ILogger logger, LogLevel logLevel, EventId eventId, Exception exception, String message, Object[] args)
+   at Microsoft.Extensions.Logging.LoggerExtensions.Log(ILogger logger, LogLevel logLevel, String message, Object[] args)
+   at Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(ILogger logger, String message, Object[] args)
+   at CommerceAPI.Api.Services.ProductService.CreateProduct(Product product)
+   at CommerceAPI.Api.Controllers.ProductsController.CreateProduct(CreateProductDto product)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at CommerceAPI.Api.Middlewares.RequestLoggingMiddleware.InvokeAsync(HttpContext context)
+   at CommerceAPI.Api.Middlewares.ExceptionMiddleware.InvokeAsync(HttpContext context)
+2026-12-01 22:12:42.728 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5282/api/products - 500 null application/json; charset=utf-8 18.7202ms
+2026-12-01 22:13:42.348 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5282/api/products - application/json 115
+2026-12-01 22:13:42.350 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-01 22:13:42.350 +03:00 [INF] Route matched with {action = "CreateProduct", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateProduct(CommerceAPI.Api.DTOs.CreateProductDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-01 22:13:42.354 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api) in 2.9965ms
+2026-12-01 22:13:42.354 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-01 22:13:42.354 +03:00 [INF] TraceId: 0HNQFRO6GQEIQ:00000002 | HTTP POST /api/products responded 200 in 4 ms | RequestBody: {
+  "name": "Samsung3351",
+  "description": "Samsung telefon331",
+  "price": 31,
+  "stock": 2,
+  "categoryId": 11
+}
+2026-12-01 22:13:42.354 +03:00 [ERR] Beklenmeyen bir hata oluştu.
+System.ArgumentNullException: Value cannot be null. (Parameter 'logger')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at Microsoft.Extensions.Logging.LoggerExtensions.Log(ILogger logger, LogLevel logLevel, EventId eventId, Exception exception, String message, Object[] args)
+   at Microsoft.Extensions.Logging.LoggerExtensions.Log(ILogger logger, LogLevel logLevel, String message, Object[] args)
+   at Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(ILogger logger, String message, Object[] args)
+   at CommerceAPI.Api.Services.ProductService.CreateProduct(Product product)
+   at CommerceAPI.Api.Controllers.ProductsController.CreateProduct(CreateProductDto product)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at CommerceAPI.Api.Middlewares.RequestLoggingMiddleware.InvokeAsync(HttpContext context)
+   at CommerceAPI.Api.Middlewares.ExceptionMiddleware.InvokeAsync(HttpContext context)
+2026-12-01 22:13:42.357 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5282/api/products - 500 null application/json; charset=utf-8 8.7468ms
+2026-12-01 22:13:46.809 +03:00 [INF] Application is shutting down...
+2026-12-01 22:13:56.682 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-01 22:13:56.704 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-01 22:13:56.705 +03:00 [INF] Hosting environment: Development
+2026-12-01 22:13:56.705 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-01 22:14:10.338 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5282/api/products - application/json 115
+2026-12-01 22:14:10.362 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-12-01 22:14:10.364 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-01 22:14:10.384 +03:00 [INF] Route matched with {action = "CreateProduct", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateProduct(CommerceAPI.Api.DTOs.CreateProductDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-01 22:14:10.428 +03:00 [INF] Product created successfully. ProductId: 4
+2026-12-01 22:14:10.431 +03:00 [INF] Executing CreatedAtActionResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-01 22:14:10.451 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api) in 65.4387ms
+2026-12-01 22:14:10.451 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-01 22:14:10.452 +03:00 [INF] TraceId: 0HNQFRT3LFQV2:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla oluşturuldu.","data":{"id":4,"name":"Samsung3351","description":"Samsung telefon331","price":31,"stock":2,"categoryId":11},"errors":null,"traceId":null}
+2026-12-01 22:14:10.452 +03:00 [INF] TraceId: 0HNQFRT3LFQV2:00000001 | HTTP POST /api/products responded 201 in 93 ms | RequestBody: {
+  "name": "Samsung3351",
+  "description": "Samsung telefon331",
+  "price": 31,
+  "stock": 2,
+  "categoryId": 11
+}
+2026-12-01 22:14:10.453 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5282/api/products - 201 null application/json; charset=utf-8 116.327ms
+2026-12-01 22:16:06.763 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products/ - null null
+2026-12-01 22:16:06.767 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-01 22:16:06.770 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetProducts() on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-01 22:16:06.772 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-01 22:16:06.774 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 3.9916ms
+2026-12-01 22:16:06.775 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-01 22:16:06.775 +03:00 [INF] TraceId: 0HNQFRT3LFQV4:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":[{"id":1,"name":"MacBook","description":"","price":45000,"stock":5,"categoryId":1},{"id":2,"name":"Test","description":"","price":15000,"stock":45,"categoryId":2},{"id":3,"name":"Car","description":"","price":15000,"stock":5,"categoryId":3},{"id":4,"name":"Samsung3351","description":"Samsung telefon331","price":31,"stock":2,"categoryId":11}],"errors":null,"traceId":null}
+2026-12-01 22:16:06.775 +03:00 [INF] TraceId: 0HNQFRT3LFQV4:00000001 | HTTP GET /api/products/ responded 200 in 8 ms | RequestBody: {
+  "name": "Samsung3351",
+  "description": "Samsung telefon331",
+  "price": 31,
+  "stock": 2,
+  "categoryId": 11
+}
+2026-12-01 22:16:06.775 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products/ - 200 null application/json; charset=utf-8 12.9056ms

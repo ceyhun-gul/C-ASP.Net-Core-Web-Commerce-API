@@ -1,0 +1,66 @@
+2026-12-03 18:32:04.996 +03:00 [INF] Application is shutting down...
+2026-12-03 18:32:18.714 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-03 18:32:18.736 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 18:32:18.736 +03:00 [INF] Hosting environment: Development
+2026-12-03 18:32:18.736 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-03 18:32:19.540 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products/ - null null
+2026-12-03 18:32:19.555 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-12-03 18:32:19.556 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-03 18:32:19.567 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetProducts() on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-03 18:32:19.579 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-03 18:32:19.605 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 36.4906ms
+2026-12-03 18:32:19.606 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-03 18:32:19.608 +03:00 [INF] TraceId: 0HNQHAAF545B6:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":[{"id":1,"name":"MacBook","description":"","price":45000,"stock":5,"categoryId":1},{"id":2,"name":"Test","description":"","price":15000,"stock":45,"categoryId":2},{"id":3,"name":"Car","description":"","price":15000,"stock":5,"categoryId":3}],"errors":null,"traceId":null}
+2026-12-03 18:32:19.608 +03:00 [INF] TraceId: 0HNQHAAF545B6:00000001 | HTTP GET /api/products/ responded 200 in 54 ms | RequestBody: 
+2026-12-03 18:32:19.609 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products/ - 200 null application/json; charset=utf-8 70.4176ms
+2026-12-03 18:32:20.800 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products/ - null null
+2026-12-03 18:32:20.802 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-03 18:32:20.802 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetProducts() on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-03 18:32:20.803 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-03 18:32:20.804 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 1.5432ms
+2026-12-03 18:32:20.804 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-03 18:32:20.804 +03:00 [INF] TraceId: 0HNQHAAF545B6:00000002 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":[{"id":1,"name":"MacBook","description":"","price":45000,"stock":5,"categoryId":1},{"id":2,"name":"Test","description":"","price":15000,"stock":45,"categoryId":2},{"id":3,"name":"Car","description":"","price":15000,"stock":5,"categoryId":3}],"errors":null,"traceId":null}
+2026-12-03 18:32:20.804 +03:00 [INF] TraceId: 0HNQHAAF545B6:00000002 | HTTP GET /api/products/ responded 200 in 2 ms | RequestBody: 
+2026-12-03 18:32:20.805 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products/ - 200 null application/json; charset=utf-8 5.7055ms
+2026-12-03 19:18:00.345 +03:00 [INF] Application is shutting down...
+2026-12-03 19:18:12.443 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-03 19:18:12.468 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 19:18:12.468 +03:00 [INF] Hosting environment: Development
+2026-12-03 19:18:12.468 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-03 20:14:50.995 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-03 20:14:51.037 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 20:14:51.038 +03:00 [INF] Hosting environment: Development
+2026-12-03 20:14:51.038 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-03 20:15:00.470 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5282/api/products - application/json 115
+2026-12-03 20:15:00.502 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-12-03 20:15:00.504 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-03 20:15:00.528 +03:00 [INF] Route matched with {action = "CreateProduct", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateProduct(CommerceAPI.Api.DTOs.CreateProductDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-03 20:15:00.561 +03:00 [INF] Product created successfully. ProductId: 4
+2026-12-03 20:15:00.563 +03:00 [INF] Executing CreatedAtActionResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-03 20:15:00.580 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api) in 50.2355ms
+2026-12-03 20:15:00.580 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-03 20:15:00.581 +03:00 [INF] TraceId: 0HNQHC3R87VD4:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla oluşturuldu.","data":{"id":4,"name":"Samsung3351","description":"Samsung telefon331","price":31,"stock":2,"categoryId":11},"errors":null,"traceId":null}
+2026-12-03 20:15:00.603 +03:00 [INF] TraceId: 0HNQHC3R87VD4:00000001 | HTTP POST /api/products responded 201 in 105 ms | RequestBody: {
+  "name": "Samsung3351",
+  "description": "Samsung telefon331",
+  "price": 31,
+  "stock": 2,
+  "categoryId": 11
+}
+2026-12-03 20:15:00.605 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5282/api/products - 201 null application/json; charset=utf-8 136.7542ms
+2026-12-03 20:16:40.739 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5282/api/products - application/json 115
+2026-12-03 20:16:40.748 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-03 20:16:40.749 +03:00 [INF] Route matched with {action = "CreateProduct", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateProduct(CommerceAPI.Api.DTOs.CreateProductDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-03 20:16:40.752 +03:00 [INF] Product created successfully. ProductId: 5
+2026-12-03 20:16:40.752 +03:00 [INF] Executing CreatedAtActionResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-03 20:16:40.753 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api) in 3.0535ms
+2026-12-03 20:16:40.753 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.CreateProduct (CommerceAPI.Api)'
+2026-12-03 20:16:40.753 +03:00 [INF] TraceId: 0HNQHC3R87VD6:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla oluşturuldu.","data":{"id":5,"name":"Samsung3351","description":"Samsung telefon331","price":31,"stock":2,"categoryId":11},"errors":null,"traceId":null}
+2026-12-03 20:16:40.753 +03:00 [INF] TraceId: 0HNQHC3R87VD6:00000001 | HTTP POST /api/products responded 201 in 6 ms | RequestBody: {
+  "name": "Samsung3351",
+  "description": "Samsung telefon331",
+  "price": 31,
+  "stock": 2,
+  "categoryId": 11
+}
+2026-12-03 20:16:40.753 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5282/api/products - 201 null application/json; charset=utf-8 15.1776ms
