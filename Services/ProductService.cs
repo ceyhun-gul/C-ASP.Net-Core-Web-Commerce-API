@@ -31,7 +31,7 @@ public class ProductService : IProductService
         return product;
     }
 
-    public async Task<PagedResponse<Product>> GetAllProductsAsync(ProductFilterDto filter)
+    public async Task<PagedResponse<ProductResponseDto>> GetAllProductsAsync(ProductFilterDto filter)
     {
         var query = _context.Products.AsNoTracking();
         if (filter.CategoryId.HasValue)
@@ -80,13 +80,33 @@ public class ProductService : IProductService
         var totalCount = await query.CountAsync();
         query = query.Skip((filter.Page - 1) * filter.PageSize).Take(filter.PageSize);
 
-        var response = new PagedResponse<Product>()
+        var items = await query
+            .Select(product => new ProductResponseDto
+
+            {
+                Id = product.Id,
+
+                Name = product.Name,
+
+                Description = product.Description,
+
+                Price = product.Price,
+
+                Stock = product.Stock,
+
+                CategoryId = product.CategoryId,
+
+                CategoryName = product.Category.Name
+            })
+            .ToListAsync();
+        
+        
+        var response = new PagedResponse<ProductResponseDto>()
         {
-            Items = await query.ToListAsync(),
+            Items = items,
             Page = filter.Page,
             PageSize = filter.PageSize,
             TotalCount = totalCount,
-            
         };
         return response;
     }

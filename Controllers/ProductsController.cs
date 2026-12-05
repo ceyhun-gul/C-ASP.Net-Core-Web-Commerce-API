@@ -50,22 +50,6 @@ public class ProductsController : ControllerBase
 
         var result = await _productService.GetAllProductsAsync(filter);
 
-        var products = result.Items.Select(x => new ProductResponseDto
-
-        {
-            Id = x.Id,
-
-            Name = x.Name,
-
-            Description = x.Description,
-
-            Price = x.Price,
-
-            Stock = x.Stock,
-
-            CategoryId = x.CategoryId
-        }).ToList();
-
 
         var response = new ApiResponse<PagedResponse<ProductResponseDto>>
         {
@@ -75,7 +59,7 @@ public class ProductsController : ControllerBase
 
             Data = new PagedResponse<ProductResponseDto>()
             {
-                Items = products,
+                Items = result.Items,
                 TotalCount = result.TotalCount,
                 Page = result.Page,
                 PageSize = result.PageSize

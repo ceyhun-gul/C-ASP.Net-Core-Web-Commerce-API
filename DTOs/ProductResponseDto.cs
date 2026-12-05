@@ -1,3 +1,5 @@
+using CommerceAPI.Api.Models;
+
 namespace CommerceAPI.Api.DTOs;
 
 public class ProductResponseDto
@@ -13,4 +15,6 @@ public class ProductResponseDto
     public int Stock { get; set; }
 
     public int CategoryId { get; set; }
+    
+    public string CategoryName { get; set; } = string.Empty;
 }
