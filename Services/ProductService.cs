@@ -31,14 +31,69 @@ public class ProductService : IProductService
         return product;
     }
 
-    public Task<List<Product>> GetAllProductsAsync()
+    public async Task<PagedResponse<Product>> GetAllProductsAsync(ProductFilterDto filter)
     {
-        return _context.Products.ToListAsync();
+        var query = _context.Products.AsNoTracking();
+        if (filter.CategoryId.HasValue)
+        {
+            query = query.Where(x => x.CategoryId == filter.CategoryId);
+        }
+
+        if (filter.MaxPrice.HasValue)
+        {
+            query = query.Where(x => x.Price <= filter.MaxPrice);
+        }
+
+        if (filter.MinPrice.HasValue)
+        {
+            query = query.Where(x => x.Price >= filter.MinPrice);
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Search))
+
+        {
+            query = query.Where(x =>
+                EF.Functions.ILike(x.Name, $"%{filter.Search}%"));
+        }
+
+        var isDescending = filter.SortDirection?.ToLowerInvariant() == "desc";
+
+        query = filter.SortBy?.ToLowerInvariant() switch
+
+        {
+            "price" => isDescending
+                ? query.OrderByDescending(x => x.Price)
+                : query.OrderBy(x => x.Price),
+
+            "stock" => isDescending
+                ? query.OrderByDescending(x => x.Stock)
+                : query.OrderBy(x => x.Stock),
+            "name" => isDescending
+                ? query.OrderByDescending(x => x.Name)
+                : query.OrderBy(x => x.Name),
+
+            "id" => isDescending
+                ? query.OrderByDescending(x => x.Id)
+                : query.OrderBy(x => x.Id),
+            _ => query.OrderBy(x => x.Id)
+        };
+        var totalCount = await query.CountAsync();
+        query = query.Skip((filter.Page - 1) * filter.PageSize).Take(filter.PageSize);
+
+        var response = new PagedResponse<Product>()
+        {
+            Items = await query.ToListAsync(),
+            Page = filter.Page,
+            PageSize = filter.PageSize,
+            TotalCount = totalCount,
+            
+        };
+        return response;
     }
 
     public Task<Product?> GetProductByIdAsync(int id)
     {
-        return _context.Products.FirstOrDefaultAsync(x => x.Id == id);
+        return _context.Products.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
     }
 
     public async Task<Product?> UpdateProductAsync(int id, UpdateProductDto productFromPayload)

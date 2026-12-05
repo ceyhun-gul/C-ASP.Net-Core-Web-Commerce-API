@@ -13,27 +13,73 @@ public class ProductsController : ControllerBase
     private readonly IProductService _productService;
     private readonly IValidator<CreateProductDto> _validator;
     private readonly IValidator<UpdateProductDto> _updateValidator;
+    private readonly IValidator<ProductFilterDto> _filterValidator;
 
     public ProductsController(IProductService productService, IValidator<CreateProductDto> validator,
-        IValidator<UpdateProductDto> updateValidator)
+        IValidator<UpdateProductDto> updateValidator, IValidator<ProductFilterDto> filterValidator)
     {
         _productService = productService;
         _validator = validator;
         _updateValidator = updateValidator;
+        _filterValidator = filterValidator;
     }
 
 
     [HttpGet]
-    public async Task<IActionResult> GetProducts()
+    public async Task<IActionResult> GetProducts([FromQuery] ProductFilterDto filter)
     {
-        var products = await _productService.GetAllProductsAsync();
-        var response = new ApiResponse<List<Product>>
+        var validationResult = await _filterValidator.ValidateAsync(filter);
+
+        if (!validationResult.IsValid)
+
+        {
+            return BadRequest(new ApiResponse<PagedResponse<ProductResponseDto>>
+
+            {
+                Success = false,
+
+                Message = validationResult.Errors.First().ErrorMessage,
+
+                Errors = validationResult.Errors
+                    .Select(x => x.ErrorMessage)
+                    .ToList(),
+
+                Data = null
+            });
+        }
+
+        var result = await _productService.GetAllProductsAsync(filter);
+
+        var products = result.Items.Select(x => new ProductResponseDto
+
+        {
+            Id = x.Id,
+
+            Name = x.Name,
+
+            Description = x.Description,
+
+            Price = x.Price,
+
+            Stock = x.Stock,
+
+            CategoryId = x.CategoryId
+        }).ToList();
+
+
+        var response = new ApiResponse<PagedResponse<ProductResponseDto>>
         {
             Success = true,
 
             Message = "Ürünler başarıyla listelendi.",
 
-            Data = products,
+            Data = new PagedResponse<ProductResponseDto>()
+            {
+                Items = products,
+                TotalCount = result.TotalCount,
+                Page = result.Page,
+                PageSize = result.PageSize
+            },
 
             Errors = null
         };
