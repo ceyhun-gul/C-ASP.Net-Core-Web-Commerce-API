@@ -1,8 +1,11 @@
 using CommerceAPI.Api.Data;
+using CommerceAPI.Api.Data.UnitOfWork;
 using Serilog;
 using Elastic.Serilog.Sinks;
 using CommerceAPI.Api.Interfaces;
 using CommerceAPI.Api.Middlewares;
+using CommerceAPI.Api.Repositories;
+using CommerceAPI.Api.Repositories.interfaces;
 using CommerceAPI.Api.Services;
 using CommerceAPI.Api.Validators;
 using Elastic.Ingest.Elasticsearch;
@@ -25,6 +28,8 @@ builder.Host.UseSerilog();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(

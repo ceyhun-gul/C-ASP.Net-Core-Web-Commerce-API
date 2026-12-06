@@ -34549,3 +34549,8 @@ ORDER BY p0."Id"
 2026-12-05 23:49:20.035 +03:00 [INF] TraceId: 0HNQJ24TO5DP2:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":2,"name":"Laptop1","description":"Test1","price":2222,"stock":4,"categoryId":1,"categoryName":"Elektronik"},{"id":3,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":4,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":"Kozmetik"},{"id":6,"name":"Ürün 2","description":"Ürün 2 açıklaması","price":33887,"stock":382,"categoryId":5,"categoryName":"Kozmetik"}],"page":1,"pageSize":5,"totalCount":10004,"totalPages":2001,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
 2026-12-05 23:49:20.051 +03:00 [INF] TraceId: 0HNQJ24TO5DP2:00000001 | HTTP GET /api/products responded 200 in 1218 ms | RequestBody: 
 2026-12-05 23:49:20.062 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products - 200 null application/json; charset=utf-8 1253.2023ms
+2026-12-05 23:52:51.145 +03:00 [INF] Application is shutting down...
+2026-12-05 23:52:55.047 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-05 23:52:55.088 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-05 23:52:55.089 +03:00 [INF] Hosting environment: Development
+2026-12-05 23:52:55.089 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
