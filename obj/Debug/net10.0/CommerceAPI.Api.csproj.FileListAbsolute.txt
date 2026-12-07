@@ -157,3 +157,4 @@
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api/bin/Debug/net10.0/tr/Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api/bin/Debug/net10.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api/bin/Debug/net10.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll

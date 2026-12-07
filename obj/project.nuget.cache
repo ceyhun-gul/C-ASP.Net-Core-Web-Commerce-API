@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "0OTv58iX34k=",
+  "dgSpecHash": "IM6agQS96nU=",
   "success": true,
   "projectFilePath": "/Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api/CommerceAPI.Api.csproj",
   "expectedPackageFiles": [
@@ -56,6 +56,7 @@
     "/Users/ceyhungul/.nuget/packages/serilog.sinks.console/6.1.1/serilog.sinks.console.6.1.1.nupkg.sha512",
     "/Users/ceyhungul/.nuget/packages/serilog.sinks.debug/3.0.0/serilog.sinks.debug.3.0.0.nupkg.sha512",
     "/Users/ceyhungul/.nuget/packages/serilog.sinks.file/7.0.0/serilog.sinks.file.7.0.0.nupkg.sha512",
+    "/Users/ceyhungul/.nuget/packages/swashbuckle.aspnetcore.swaggerui/11.0.1/swashbuckle.aspnetcore.swaggerui.11.0.1.nupkg.sha512",
     "/Users/ceyhungul/.nuget/packages/system.codedom/6.0.0/system.codedom.6.0.0.nupkg.sha512",
     "/Users/ceyhungul/.nuget/packages/system.composition/9.0.0/system.composition.9.0.0.nupkg.sha512",
     "/Users/ceyhungul/.nuget/packages/system.composition.attributedmodel/9.0.0/system.composition.attributedmodel.9.0.0.nupkg.sha512",
