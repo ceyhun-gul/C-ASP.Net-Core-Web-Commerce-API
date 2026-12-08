@@ -1,0 +1,261 @@
+2026-12-06 12:45:35.180 +03:00 [INF] Application is shutting down...
+2026-12-06 12:45:37.521 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-06 12:45:37.564 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 12:45:37.564 +03:00 [INF] Hosting environment: Development
+2026-12-06 12:45:37.564 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-06 12:45:40.575 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products - null null
+2026-12-06 12:45:40.595 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-12-06 12:45:40.598 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-06 12:45:40.620 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Api.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-06 12:45:40.770 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-06 12:45:42.665 +03:00 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-06 12:45:42.817 +03:00 [INF] Executed DbCommand (14ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Id"
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Id"
+2026-12-06 12:45:42.825 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 2053.1739ms.
+2026-12-06 12:45:42.832 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Api.DTOs.PagedResponse`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 12:45:42.858 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 2235.3701ms
+2026-12-06 12:45:42.858 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-06 12:45:42.860 +03:00 [INF] TraceId: 0HNQJFMO6G0HO:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":2,"name":"Laptop1","description":"Test1","price":2222,"stock":4,"categoryId":1,"categoryName":"Elektronik"},{"id":3,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":4,"name":"Samsung3351","description":"Samsung telefon331","price":311,"stock":2,"categoryId":11,"categoryName":"Araba"},{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":"Kozmetik"},{"id":6,"name":"Ürün 2","description":"Ürün 2 açıklaması","price":33887,"stock":382,"categoryId":5,"categoryName":"Kozmetik"}],"page":1,"pageSize":5,"totalCount":10004,"totalPages":2001,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-06 12:45:42.877 +03:00 [INF] TraceId: 0HNQJFMO6G0HO:00000001 | HTTP GET /api/products responded 200 in 2284 ms | RequestBody: 
+2026-12-06 12:45:42.889 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products - 200 null application/json; charset=utf-8 2315.089ms
+2026-12-06 12:47:06.193 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/categories - null null
+2026-12-06 12:47:06.201 +03:00 [INF] TraceId: 0HNQJFMO6G0HQ:00000001 | ResponseBody: 
+2026-12-06 12:47:06.201 +03:00 [INF] TraceId: 0HNQJFMO6G0HQ:00000001 | HTTP GET /api/categories responded 404 in 0 ms | RequestBody: 
+2026-12-06 12:47:06.201 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/categories - 404 0 null 8.3823ms
+2026-12-06 12:47:06.202 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5282/api/categories, Response status code: 404
+2026-12-06 13:04:56.547 +03:00 [INF] Application is shutting down...
+2026-12-06 13:04:58.188 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-06 13:04:58.229 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 13:04:58.229 +03:00 [INF] Hosting environment: Development
+2026-12-06 13:04:58.229 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-06 13:54:26.745 +03:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5282/api/products/2 - null null
+2026-12-06 13:54:26.871 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-12-06 13:54:26.874 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api)'
+2026-12-06 13:54:26.908 +03:00 [INF] Route matched with {action = "DeleteProduct", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] DeleteProductAsync(Int32) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-06 13:54:27.038 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-06 13:54:27.883 +03:00 [INF] Executed DbCommand (47ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+FROM "Products" AS p
+WHERE p."Id" = @id
+LIMIT 1
+2026-12-06 13:54:27.988 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+DELETE FROM "Products"
+WHERE "Id" = @p0;
+2026-12-06 13:54:27.994 +03:00 [INF] Product deleted successfully. ProductId: 2
+2026-12-06 13:54:27.998 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 957.4406ms.
+2026-12-06 13:54:28.004 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-06 13:54:28.021 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api) in 1110.6377ms
+2026-12-06 13:54:28.022 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api)'
+2026-12-06 13:54:28.023 +03:00 [INF] TraceId: 0HNQJGT5SKS2A:00000001 | ResponseBody: {"success":true,"message":"Veri başarıyla silindi!","data":true,"errors":null,"traceId":null}
+2026-12-06 13:54:28.039 +03:00 [INF] TraceId: 0HNQJGT5SKS2A:00000001 | HTTP DELETE /api/products/2 responded 200 in 1170 ms | RequestBody: 
+2026-12-06 13:54:28.052 +03:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5282/api/products/2 - 200 null application/json; charset=utf-8 1307.0721ms
+2026-12-06 13:54:38.817 +03:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5282/api/products/3 - null null
+2026-12-06 13:54:38.822 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api)'
+2026-12-06 13:54:38.822 +03:00 [INF] Route matched with {action = "DeleteProduct", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] DeleteProductAsync(Int32) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-06 13:54:38.825 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-06 13:54:38.841 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+FROM "Products" AS p
+WHERE p."Id" = @id
+LIMIT 1
+2026-12-06 13:54:38.844 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+DELETE FROM "Products"
+WHERE "Id" = @p0;
+2026-12-06 13:54:38.845 +03:00 [INF] Product deleted successfully. ProductId: 3
+2026-12-06 13:54:38.845 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 20.1525ms.
+2026-12-06 13:54:38.845 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-06 13:54:38.845 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api) in 22.7196ms
+2026-12-06 13:54:38.845 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api)'
+2026-12-06 13:54:38.845 +03:00 [INF] TraceId: 0HNQJGT5SKS2A:00000002 | ResponseBody: {"success":true,"message":"Veri başarıyla silindi!","data":true,"errors":null,"traceId":null}
+2026-12-06 13:54:38.846 +03:00 [INF] TraceId: 0HNQJGT5SKS2A:00000002 | HTTP DELETE /api/products/3 responded 200 in 23 ms | RequestBody: 
+2026-12-06 13:54:38.846 +03:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5282/api/products/3 - 200 null application/json; charset=utf-8 29.1597ms
+2026-12-06 13:54:45.581 +03:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5282/api/products/4 - null null
+2026-12-06 13:54:45.582 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api)'
+2026-12-06 13:54:45.582 +03:00 [INF] Route matched with {action = "DeleteProduct", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] DeleteProductAsync(Int32) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-06 13:54:45.585 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-06 13:54:45.624 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+FROM "Products" AS p
+WHERE p."Id" = @id
+LIMIT 1
+2026-12-06 13:54:45.626 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+DELETE FROM "Products"
+WHERE "Id" = @p0;
+2026-12-06 13:54:45.627 +03:00 [INF] Product deleted successfully. ProductId: 4
+2026-12-06 13:54:45.627 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 41.9463ms.
+2026-12-06 13:54:45.627 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-06 13:54:45.627 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api) in 44.9228ms
+2026-12-06 13:54:45.627 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.DeleteProductAsync (CommerceAPI.Api)'
+2026-12-06 13:54:45.627 +03:00 [INF] TraceId: 0HNQJGT5SKS2A:00000003 | ResponseBody: {"success":true,"message":"Veri başarıyla silindi!","data":true,"errors":null,"traceId":null}
+2026-12-06 13:54:45.627 +03:00 [INF] TraceId: 0HNQJGT5SKS2A:00000003 | HTTP DELETE /api/products/4 responded 200 in 45 ms | RequestBody: 
+2026-12-06 13:54:45.627 +03:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5282/api/products/4 - 200 null application/json; charset=utf-8 46.082ms
+2026-12-06 14:45:33.666 +03:00 [INF] Application is shutting down...
+2026-12-06 14:45:35.583 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-06 14:45:35.615 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 14:45:35.615 +03:00 [INF] Hosting environment: Development
+2026-12-06 14:45:35.615 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-06 14:48:01.037 +03:00 [INF] Application is shutting down...
+2026-12-06 14:48:02.771 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-06 14:48:02.814 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 14:48:02.814 +03:00 [INF] Hosting environment: Development
+2026-12-06 14:48:02.814 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-06 14:56:54.710 +03:00 [INF] Application is shutting down...
+2026-12-06 14:56:59.091 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-06 14:56:59.132 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 14:56:59.132 +03:00 [INF] Hosting environment: Development
+2026-12-06 14:56:59.132 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-06 14:57:40.648 +03:00 [INF] Application is shutting down...
+2026-12-06 14:57:42.852 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-06 14:57:42.893 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 14:57:42.893 +03:00 [INF] Hosting environment: Development
+2026-12-06 14:57:42.893 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-06 14:58:48.014 +03:00 [INF] Application is shutting down...
+2026-12-06 14:58:50.392 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-06 14:58:50.440 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 14:58:50.440 +03:00 [INF] Hosting environment: Development
+2026-12-06 14:58:50.440 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-06 15:08:32.492 +03:00 [INF] Application is shutting down...
+2026-12-06 15:12:04.562 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-06 15:12:04.602 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 15:12:04.603 +03:00 [INF] Hosting environment: Development
+2026-12-06 15:12:04.603 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
+2026-12-06 15:12:11.411 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products - null null
+2026-12-06 15:12:11.431 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-12-06 15:12:11.433 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-06 15:12:11.454 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Api.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-06 15:12:11.599 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-06 15:12:12.421 +03:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-06 15:12:12.569 +03:00 [INF] Executed DbCommand (14ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Id"
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Id"
+2026-12-06 15:12:12.577 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 975.2271ms.
+2026-12-06 15:12:12.584 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Api.DTOs.PagedResponse`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 15:12:12.612 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 1155.2178ms
+2026-12-06 15:12:12.612 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-06 15:12:12.614 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":"Kozmetik"},{"id":6,"name":"Ürün 2","description":"Ürün 2 açıklaması","price":33887,"stock":382,"categoryId":5,"categoryName":"Kozmetik"},{"id":7,"name":"Ürün 3","description":"Ürün 3 açıklaması","price":12461,"stock":443,"categoryId":7,"categoryName":"Mobilya"},{"id":8,"name":"Ürün 4","description":"Ürün 4 açıklaması","price":39234,"stock":695,"categoryId":2,"categoryName":"Giyim"},{"id":9,"name":"Ürün 5","description":"Ürün 5 açıklaması","price":11841,"stock":653,"categoryId":9,"categoryName":"Otomotiv"}],"page":1,"pageSize":5,"totalCount":10001,"totalPages":2001,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-06 15:12:12.630 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000001 | HTTP GET /api/products responded 200 in 1200 ms | RequestBody: 
+2026-12-06 15:12:12.642 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products - 200 null application/json; charset=utf-8 1231.9353ms
+2026-12-06 15:12:30.068 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products% - null null
+2026-12-06 15:12:30.075 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000002 | ResponseBody: 
+2026-12-06 15:12:30.075 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000002 | HTTP GET /api/products%25 responded 404 in 0 ms | RequestBody: 
+2026-12-06 15:12:30.076 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products% - 404 0 null 7.6655ms
+2026-12-06 15:12:30.076 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5282/api/products%25, Response status code: 404
+2026-12-06 15:12:33.864 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products5 - null null
+2026-12-06 15:12:33.866 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000003 | ResponseBody: 
+2026-12-06 15:12:33.866 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000003 | HTTP GET /api/products5 responded 404 in 0 ms | RequestBody: 
+2026-12-06 15:12:33.866 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products5 - 404 0 null 1.8555ms
+2026-12-06 15:12:33.866 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5282/api/products5, Response status code: 404
+2026-12-06 15:12:34.668 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products5 - null null
+2026-12-06 15:12:34.668 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000004 | ResponseBody: 
+2026-12-06 15:12:34.668 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000004 | HTTP GET /api/products5 responded 404 in 0 ms | RequestBody: 
+2026-12-06 15:12:34.668 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products5 - 404 0 null 0.7915ms
+2026-12-06 15:12:34.668 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5282/api/products5, Response status code: 404
+2026-12-06 15:12:35.520 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products5 - null null
+2026-12-06 15:12:35.521 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000005 | ResponseBody: 
+2026-12-06 15:12:35.521 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000005 | HTTP GET /api/products5 responded 404 in 0 ms | RequestBody: 
+2026-12-06 15:12:35.521 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products5 - 404 0 null 0.3912ms
+2026-12-06 15:12:35.521 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5282/api/products5, Response status code: 404
+2026-12-06 15:12:38.933 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products/4 - null null
+2026-12-06 15:12:38.935 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api)'
+2026-12-06 15:12:38.946 +03:00 [INF] Route matched with {action = "GetProductById", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProductById(Int32) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-06 15:12:38.948 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-06 15:12:39.006 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+FROM "Products" AS p
+WHERE p."Id" = @id
+LIMIT 1
+2026-12-06 15:12:39.006 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.NotFoundObjectResult in 58.008ms.
+2026-12-06 15:12:39.007 +03:00 [INF] Executing NotFoundObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 15:12:39.008 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api) in 61.831ms
+2026-12-06 15:12:39.008 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api)'
+2026-12-06 15:12:39.008 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000006 | ResponseBody: {"success":false,"message":"Ürün bulunamadı","data":null,"errors":null,"traceId":null}
+2026-12-06 15:12:39.008 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000006 | HTTP GET /api/products/4 responded 404 in 73 ms | RequestBody: 
+2026-12-06 15:12:39.008 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products/4 - 404 null application/json; charset=utf-8 74.9396ms
+2026-12-06 15:12:42.192 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products/5 - null null
+2026-12-06 15:12:42.193 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api)'
+2026-12-06 15:12:42.193 +03:00 [INF] Route matched with {action = "GetProductById", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProductById(Int32) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-06 15:12:42.204 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-06 15:12:42.252 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+FROM "Products" AS p
+WHERE p."Id" = @id
+LIMIT 1
+2026-12-06 15:12:42.283 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 78.822ms.
+2026-12-06 15:12:42.283 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 15:12:42.283 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api) in 90.3427ms
+2026-12-06 15:12:42.283 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProductById (CommerceAPI.Api)'
+2026-12-06 15:12:42.284 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000007 | ResponseBody: {"success":true,"message":"Ürün başarıyla getirildi.","data":{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":""},"errors":null,"traceId":null}
+2026-12-06 15:12:42.284 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000007 | HTTP GET /api/products/5 responded 200 in 90 ms | RequestBody: 
+2026-12-06 15:12:42.284 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products/5 - 200 null application/json; charset=utf-8 91.32ms
+2026-12-06 15:12:46.866 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products - null null
+2026-12-06 15:12:46.867 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-06 15:12:46.867 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Api.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-06 15:12:46.869 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-06 15:12:46.873 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-06 15:12:46.879 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Id"
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Id"
+2026-12-06 15:12:46.880 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 11.7707ms.
+2026-12-06 15:12:46.881 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Api.DTOs.PagedResponse`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 15:12:46.881 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 13.8859ms
+2026-12-06 15:12:46.881 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-06 15:12:46.881 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000008 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":"Kozmetik"},{"id":6,"name":"Ürün 2","description":"Ürün 2 açıklaması","price":33887,"stock":382,"categoryId":5,"categoryName":"Kozmetik"},{"id":7,"name":"Ürün 3","description":"Ürün 3 açıklaması","price":12461,"stock":443,"categoryId":7,"categoryName":"Mobilya"},{"id":8,"name":"Ürün 4","description":"Ürün 4 açıklaması","price":39234,"stock":695,"categoryId":2,"categoryName":"Giyim"},{"id":9,"name":"Ürün 5","description":"Ürün 5 açıklaması","price":11841,"stock":653,"categoryId":9,"categoryName":"Otomotiv"}],"page":1,"pageSize":5,"totalCount":10001,"totalPages":2001,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-06 15:12:46.881 +03:00 [INF] TraceId: 0HNQJI8K28FEI:00000008 | HTTP GET /api/products responded 200 in 14 ms | RequestBody: 
+2026-12-06 15:12:46.881 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products - 200 null application/json; charset=utf-8 15.5605ms
+2026-12-06 21:07:25.403 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5282/api/products - null null
+2026-12-06 21:07:25.406 +03:00 [INF] Executing endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-06 21:07:25.407 +03:00 [INF] Route matched with {action = "GetProducts", controller = "Products"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetProducts(CommerceAPI.Api.DTOs.ProductFilterDto) on controller CommerceAPI.Api.Controllers.ProductsController (CommerceAPI.Api).
+2026-12-06 21:07:25.416 +03:00 [INF] Executing action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) - Validation state: "Valid"
+2026-12-06 21:07:25.515 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT count(*)::int
+FROM "Products" AS p
+2026-12-06 21:07:25.519 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p0."Id", p0."Name", p0."Description", p0."Price", p0."Stock", p0."CategoryId", c."Name" AS "CategoryName"
+FROM (
+    SELECT p."Id", p."CategoryId", p."Description", p."Name", p."Price", p."Stock"
+    FROM "Products" AS p
+    ORDER BY p."Id"
+    LIMIT @p1 OFFSET @p
+) AS p0
+INNER JOIN "Categories" AS c ON p0."CategoryId" = c."Id"
+ORDER BY p0."Id"
+2026-12-06 21:07:25.519 +03:00 [INF] Executed action method CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 103.5222ms.
+2026-12-06 21:07:25.520 +03:00 [INF] Executing OkObjectResult, writing value of type 'CommerceAPI.Api.DTOs.ApiResponse`1[[CommerceAPI.Api.DTOs.PagedResponse`1[[CommerceAPI.Api.DTOs.ProductResponseDto, CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CommerceAPI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 21:07:25.520 +03:00 [INF] Executed action CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api) in 113.0302ms
+2026-12-06 21:07:25.520 +03:00 [INF] Executed endpoint 'CommerceAPI.Api.Controllers.ProductsController.GetProducts (CommerceAPI.Api)'
+2026-12-06 21:07:25.520 +03:00 [INF] TraceId: 0HNQJI8K28FEK:00000001 | ResponseBody: {"success":true,"message":"Ürünler başarıyla listelendi.","data":{"items":[{"id":5,"name":"Ürün 1","description":"Ürün 1 açıklaması","price":8306,"stock":161,"categoryId":5,"categoryName":"Kozmetik"},{"id":6,"name":"Ürün 2","description":"Ürün 2 açıklaması","price":33887,"stock":382,"categoryId":5,"categoryName":"Kozmetik"},{"id":7,"name":"Ürün 3","description":"Ürün 3 açıklaması","price":12461,"stock":443,"categoryId":7,"categoryName":"Mobilya"},{"id":8,"name":"Ürün 4","description":"Ürün 4 açıklaması","price":39234,"stock":695,"categoryId":2,"categoryName":"Giyim"},{"id":9,"name":"Ürün 5","description":"Ürün 5 açıklaması","price":11841,"stock":653,"categoryId":9,"categoryName":"Otomotiv"}],"page":1,"pageSize":5,"totalCount":10001,"totalPages":2001,"hasNextPage":true,"hasPreviousPage":false},"errors":null,"traceId":null}
+2026-12-06 21:07:25.520 +03:00 [INF] TraceId: 0HNQJI8K28FEK:00000001 | HTTP GET /api/products responded 200 in 113 ms | RequestBody: 
+2026-12-06 21:07:25.520 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5282/api/products - 200 null application/json; charset=utf-8 117.0558ms
+2026-12-06 21:09:10.151 +03:00 [INF] Application is shutting down...
+2026-12-06 21:09:14.809 +03:00 [INF] Now listening on: http://localhost:5282
+2026-12-06 21:09:14.849 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 21:09:14.849 +03:00 [INF] Hosting environment: Development
+2026-12-06 21:09:14.850 +03:00 [INF] Content root path: /Users/ceyhungul/Desktop/Backend-Kursu/CommerceAPI.Api
